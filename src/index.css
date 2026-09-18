@@ -197,12 +197,14 @@ body {
   border-radius: 7px;
   background: transparent;
   color: #0f172a;
+  text-decoration: none;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
+  box-sizing: border-box;
 }
 .app-navbar__menu-item:hover {
   background: #f1f5f9;

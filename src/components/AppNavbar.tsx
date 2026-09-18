@@ -78,14 +78,14 @@ export default function AppNavbar({ auth }: AppNavbarProps) {
                 <ul className="app-navbar__menu" role="menu">
                   {item.items.map((sub) => (
                     <li key={sub.label} role="none">
-                      <button
-                        type="button"
+                      <a
+                        href={sub.href}
                         role="menuitem"
                         className="app-navbar__menu-item"
                         onClick={() => setOpenMenu(null)}
                       >
                         {sub.label}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>

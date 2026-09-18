@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import MapView from "@/components/MapView";
 import FlowView from "@/components/FlowView";
 import AppNavbar from "@/components/AppNavbar";
@@ -18,6 +18,7 @@ import { AVAILABLE_DIAGRAMS } from "@/config/diagrams";
 import { FLOW_DIAGRAMS } from "@/config/flowDiagrams";
 import { barrages as TIETE_BARRAGES } from "@/data/barrages";
 import { REGION_STATIONS, REGION_STATION_IDS } from "@/data/stations";
+import { trackPageview } from "@/lib/analytics";
 import { BOX_SIZE_SCALE } from "@/lib/boxFormat";
 import { LEVEL_ORDER, type LevelClass } from "@/lib/classification";
 import { formatFileStampBR } from "@/lib/datetime";
@@ -82,6 +83,15 @@ export default function App() {
   const activeStationIds = REGION_STATION_IDS[region];
   const activeFlowDiagram = FLOW_DIAGRAMS[region];
   const activeBarrages = region === "tiete" ? TIETE_BARRAGES : NO_BARRAGES;
+  // Google Analytics (2026-09-18) — sem router nenhum aqui, `view`/
+  // `diagramId` são só estado, a URL real nunca muda. Manda um pageview
+  // "virtual" toda vez que um dos dois muda, com um `page` sintético que
+  // reflete o estado (mesmo padrão dos query params reais, `vw`/`dg` —
+  // ver `useSettings.ts`), pra aparecer separado no relatório do
+  // Analytics (mapa vs. diagrama, Tietê vs. Ribeira).
+  useEffect(() => {
+    trackPageview(`/?vw=${view}&dg=${diagramId}`, `${activeDiagram.label} — ${view === "map" ? "Mapa" : "Diagrama"}`);
+  }, [view, diagramId, activeDiagram.label]);
   // Sessão única (não chamar `useAuth` de novo em outro componente — ver
   // comentário no próprio hook) — repassada pra navbar (mostrar "Bem-vindo")
   // e pra sidebar da barragem (autorizar toggle das comportas).
