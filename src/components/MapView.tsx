@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { MapContainer, TileLayer, useMap, useMapEvent } from "react-leaflet";
 import L from "leaflet";
 import RiversLayer from "@/components/RiversLayer";
+import WaterBodiesLayer from "@/components/WaterBodiesLayer";
 import StationsLayer from "@/components/StationsLayer";
 import type { BoxFormat, BoxSize } from "@/lib/boxFormat";
 import type { LevelClass } from "@/lib/classification";
@@ -22,9 +23,10 @@ import {
 } from "@/config/map";
 
 interface MapViewProps {
-  /** Área de interesse ativa — só controla se o `RiversLayer` (WFS só tem
-   * geometria do Tietê/Pinheiros, ver `config/rivers.ts`) entra ou não
-   * (2026-09-14). Os postos já vêm prontos via `stations`. */
+  /** Área de interesse ativa — decide qual camada WFS o `RiversLayer` busca
+   * (2026-09-14, estendido em 2026-09-18 quando o Ribeira ganhou a sua
+   * própria camada — ver `RIVER_TYPE_NAMES_BY_REGION` em
+   * `config/rivers.ts`). Os postos já vêm prontos via `stations`. */
   region: Region;
   /** Postos da área de interesse ativa (`REGION_STATIONS[region]`). */
   stations: StationPoint[];
@@ -157,10 +159,10 @@ export default function MapView({
         </>
       )}
       <FitToStations bounds={bounds} recenterKey={recenterKey} />
-      {/* WFS de rios só tem geometria do Tietê/Pinheiros (`config/rivers.ts`)
-          — sem camada equivalente pro Ribeira ainda, então some nessa
-          região em vez de tentar buscar algo que não existe. */}
-      {region === "tiete" && <RiversLayer flowAnimation={riverFlow} />}
+      {/* Camada WFS de rios própria por bacia (2026-09-18 — Ribeira ganhou
+          a sua, `rio_ribeira_iguape`, ver `config/rivers.ts`). */}
+      <RiversLayer region={region} flowAnimation={riverFlow} />
+      <WaterBodiesLayer region={region} />
       <StationsLayer
         stations={stations}
         selectedId={selectedId}

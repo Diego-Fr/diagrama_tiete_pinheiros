@@ -1842,6 +1842,27 @@ body {
   pointer-events: none;
 }
 
+/* Rótulo dos corpos hídricos/reservatórios (`WaterBodiesLayer.tsx`,
+   2026-09-19) — mesmo tratamento visual do `.river-label`, cor própria
+   (verde-azulado) só pra diferenciar de rio à primeira vista. */
+.water-body-label {
+  background: transparent;
+  border: none;
+  white-space: nowrap;
+  overflow: visible;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #0e7490;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 5px #fff;
+  pointer-events: none;
+}
+
 /* faixa tracejada anda no sentido dos vértices do GeoJSON */
 .river-flow {
   animation: river-flow-move 1.1s linear infinite;

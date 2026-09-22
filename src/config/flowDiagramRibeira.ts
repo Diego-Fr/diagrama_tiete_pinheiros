@@ -205,6 +205,18 @@ export const FLOW_STATION_POSITIONS: FlowStationPosition[] = [
   // Juquiá (Estrada do Pouso Alto, 4F-018) — arrastado.
   { stationId: 29728, x: 1010.17, y: 141.28 },
 
+  // Juquiá (Barragem) — posto novo (2026-09-22, pedido do usuário:
+  // "coloquei mais um station dentro de stations_ribeira. só colocar no
+  // mapa e diagrama"). Coordenadas reais (lat/lng no raw JSON) ficam a
+  // ~800m de "Juquiá (Estrada do Pouso Alto)" — mesmo trecho de
+  // montante do Rio Juquiá-Guaçu, por isso ancorado na MESMA junção
+  // (`j-juquiaguacu-1`) e posicionado ao lado do outro posto (mesmo
+  // padrão dos pares "Traição Superior/Inferior"/"Barragem da Penha
+  // Montante/Jusante" — 2 postos próximos na vida real, lado a lado no
+  // diagrama). Sem `station_subtype` no raw (não é um posto de
+  // reservatório como as 8 UHEs do Juquiá-Guaçu) — caixa default normal.
+  { stationId: 475, x: 1160.17, y: 141.28 },
+
   // ---- 8 postos de monitoramento das UHEs — todos arrastados (o
   //      usuário afastou as caixas dos ícones de barragem, que
   //      continuam nas posições de sempre — `FLOW_SIMPLE_BARRAGES`,
@@ -411,6 +423,9 @@ export const FLOW_LEADERS: FlowPipe[] = [
   { id: "l-pardo-dot", from: "j-pardo-dot", to: 30854, river: "pardo" },
   // Juquiá (4F-018) — na ponta de montante do Rio Juquiá-Guaçu.
   { id: "l-juquiaguacu", from: "j-juquiaguacu-1", to: 29728, river: "juquiaguacu" },
+  // Juquiá (Barragem, id 475, 2026-09-22) — mesma junção do posto acima
+  // (mesmo trecho real, ~800m de distância).
+  { id: "l-juquiaguacu-barragem", from: "j-juquiaguacu-1", to: 475, river: "juquiaguacu" },
   // 8 UHEs (2026-09-15) — posto e junção coincidem no mesmo ponto (a
   // caixa fica "no meio do SVG" da barragem), mas ainda ganham leader
   // (pedido do usuário: "coloca a linha linkando").
