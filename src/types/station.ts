@@ -50,7 +50,7 @@ export type StationKind = "nivel" | "chuva" | "outro";
  * os postos" (mapa, diagrama, refresh bar) precisam ser filtradas por
  * região.
  */
-export type Region = "tiete" | "ribeira";
+export type Region = "tiete" | "ribeira" | "paraiba";
 
 /** Forma normalizada usada pela UI. */
 export interface StationPoint {

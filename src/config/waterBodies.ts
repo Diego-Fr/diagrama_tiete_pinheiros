@@ -13,4 +13,5 @@ import type { Region } from "@/types/station";
 export const WATER_BODY_TYPE_NAMES_BY_REGION: Record<Region, string[]> = {
   tiete: [],
   ribeira: ["corpos_hidricos_ribeira"],
+  paraiba: [],
 };

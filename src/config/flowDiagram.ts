@@ -63,9 +63,15 @@ const OFF = 90;
 //      Índices 0-1 são as 2 estações novas mais a jusante (2026-09-14,
 //      pedido do usuário: "coloquei mais duas estações que seguem o tietê
 //      a jusante"), sem posto real medido entre elas e Santana de
-//      Parnaíba/Guarda Municipal — mesmo passo padrão de 170px. ----
+//      Parnaíba/Guarda Municipal — mesmo passo padrão de 170px.
+//      Índices 14, 16 e 17 (2026-12-17, pedido do usuário: 3 postos novos
+//      a montante, ordenados pela longitude real): Suzano AT-9 (-46.269)
+//      fica ENTRE Itaquaquecetuba (-46.348) e Mogi Estaleiro (-46.203);
+//      Biritiba-Mirim AT-7 (-46.110) e AT-18 (-46.041) depois de Mogi.
+//      Mesmo passo comprimido de 130px do trecho final. ----
 const TRUNK_X = [
-  -340, -170, 0, 120, 150, 300, 610, 810, 850, 1150, 1220, 1350, 1480, 1610, 1740,
+  -340, -170, 0, 120, 150, 300, 610, 810, 850, 1150, 1220, 1350, 1480, 1610, 1740, 1870,
+  2000, 2130,
 ];
 const TRUNK_STATION_IDS = [
   33671, // 0 Pirapora do Bom Jesus (Barragem Montante) — mais a jusante de todos
@@ -89,7 +95,10 @@ const TRUNK_STATION_IDS = [
   35320, // 11 Núcleo Itaim Biacica
   33212, // 12 Jardim Romano
   35423, // 13 Itaquaquecetuba
-  33209, // 14 Mogi das Cruzes (Estaleiro)
+  60, // 14 Suzano (AT-9 - Rio Tietê/Companhia Suzano)
+  33209, // 15 Mogi das Cruzes (Estaleiro)
+  56, // 16 Biritiba-Mirim (AT-7 - Rio Tietê)
+  40, // 17 Biritiba-Mirim (AT-18 Rio Tietê/Santa Catarina) — mais a montante de todos
 ];
 
 const trunkJunctionId = (i: number) => `j-trunk-${i}`;
@@ -130,7 +139,10 @@ export const FLOW_STATION_POSITIONS: FlowStationPosition[] = [
   { stationId: 35320, x: 1329.28, y: 504.34 }, // Núcleo Itaim Biacica
   { stationId: 33212, x: 1480, y: 310 }, // Jardim Romano — sem override
   { stationId: 35423, x: 1610, y: 490 }, // Itaquaquecetuba — sem override
-  { stationId: 33209, x: 1740, y: 310 }, // Mogi das Cruzes (Estaleiro) — sem override
+  { stationId: 60, x: 1740, y: 310 }, // Suzano (AT-9) — novo, 2026-12-17
+  { stationId: 33209, x: 1870, y: 490 }, // Mogi das Cruzes (Estaleiro) — virou "abaixo" pra manter o zigue-zague
+  { stationId: 56, x: 2000, y: 310 }, // Biritiba-Mirim (AT-7) — novo
+  { stationId: 40, x: 2130, y: 490 }, // Biritiba-Mirim (AT-18) — novo
 
   // ---- Rio Pinheiros (5 postos; 2 arrastados) ----
   { stationId: 92, x: 245 + OFF, y: 600 }, // Estrutura de Retiro — sem override
@@ -324,14 +336,16 @@ export const FLOW_BARRAGE_POSITION_BY_ID = new Map(
  * área desejada (a 1ª posição, y=1320, tinha ficado um pouco abaixo do que
  * ele queria). `x` recalculado (950→700) em 2026-09-14, quando o tronco
  * ganhou 2 estações a jusante e o trecho final foi comprimido — novo meio
- * do tronco é (-340 a 1740)/2 = 700 (era 0 a 1900 antes). */
-export const FLOW_LOGO_POSITION = { x: 700, y: 1030 };
+ * do tronco é (-340 a 1740)/2 = 700 (era 0 a 1900 antes). Recalculado de
+ * novo (700→895) em 2026-12-17: tronco foi até 2130 com os 3 postos novos
+ * a montante → (-340 + 2130)/2 = 895. */
+export const FLOW_LOGO_POSITION = { x: 895, y: 1030 };
 
 /** Logo do SIBH, embaixo da SP Águas (pedido do usuário, 2026-09-13 — o
  * print não carrega a navbar, então sem isso a imagem exportada não tem
  * referência explícita ao SIBH). Mesmo `x`; `y` = abaixo da SP Águas
  * (centro 1030 + metade da altura dela, 119/2 ≈ 60) + ~20px de respiro. */
-export const FLOW_SIBH_LOGO_POSITION = { x: 700, y: 1135 };
+export const FLOW_SIBH_LOGO_POSITION = { x: 895, y: 1135 };
 
 /** Pacote completo — o que `FlowView.tsx` consome via `config/flowDiagrams.ts`
  * (registro por `Region`). Ver `flowShared.ts` pro shape. */

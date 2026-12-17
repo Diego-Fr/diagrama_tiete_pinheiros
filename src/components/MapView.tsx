@@ -106,7 +106,12 @@ export default function MapView({
   // interesse ATIVA (2026-09-14) — `stations` é uma referência estável por
   // região (`REGION_STATIONS`), então isso só recalcula ao trocar de bacia.
   const bounds = useMemo(
-    () => L.latLngBounds(stations.map((s) => [s.lat, s.lng] as [number, number])),
+    // Bacia ainda sem postos (Paraíba do Sul, 2026-12-07) → `latLngBounds([])`
+    // é inválido e o `fitBounds` quebra; cai pro estado de SP.
+    () =>
+      stations.length > 0
+        ? L.latLngBounds(stations.map((s) => [s.lat, s.lng] as [number, number]))
+        : L.latLngBounds(SP_STATE_BOUNDS as L.LatLngBoundsLiteral),
     [stations],
   );
 

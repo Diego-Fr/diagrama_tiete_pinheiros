@@ -56,6 +56,11 @@ export const NAV_ITEMS: NavItem[] = [
         label: "Ribeira de Iguape",
         href: `${SIBH_BASE_URL}/diagramas/tiete_pinheiros/?vw=flow&dg=ribeira-iguape&bf=completo&bs=grande`,
       },
+      // Paraíba do Sul escondido por ora (ver `config/diagrams.ts`).
+      // {
+      //   label: "Paraíba do Sul",
+      //   href: `${SIBH_BASE_URL}/diagramas/tiete_pinheiros/?vw=flow&dg=paraiba-sul&bf=completo&bs=grande`,
+      // },
     ],
   },
   {

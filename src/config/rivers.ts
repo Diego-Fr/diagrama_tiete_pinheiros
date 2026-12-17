@@ -14,6 +14,7 @@ export const WFS_BASE = "https://geodados.daee.sp.gov.br/geoserver/sibh/ows";
 export const RIVER_TYPE_NAMES_BY_REGION: Record<Region, string[]> = {
   tiete: ["tiete_pinheiros"],
   ribeira: ["rio_ribeira_iguape"],
+  paraiba: [],
 };
 
 export type FlowDirection = "up" | "down" | "left" | "right";

@@ -1,5 +1,6 @@
 import rawStationsTiete from "./stations.raw.json";
 import rawStationsRibeira from "./stations_ribeira.raw.json";
+import rawStationsParaiba from "./stations_paraiba.raw.json";
 import type { RawStation, Region, StationKind, StationPoint } from "@/types/station";
 
 const NULLISH = new Set(["", "NULL", "null", "undefined"]);
@@ -50,6 +51,8 @@ function toMeasurementGap(raw: RawStation): number {
 const RAW_BY_REGION: Record<Region, RawStation[]> = {
   tiete: rawStationsTiete as unknown as RawStation[],
   ribeira: rawStationsRibeira as unknown as RawStation[],
+  // Paraíba do Sul (2026-12-07): vazio até o usuário mandar a lista de postos.
+  paraiba: rawStationsParaiba as unknown as RawStation[],
 };
 
 function toStationPoints(raw: RawStation[], region: Region): StationPoint[] {
@@ -90,9 +93,25 @@ export const stationsById = new Map(stations.map((s) => [s.id, s]));
 /** Estações fluviométricas (station_type_id === 1) de cada bacia — as
  * únicas exibidas no mapa/diagrama por ora. Arrays estáveis (computados uma
  * vez no load do módulo) — seguros como dependência de `useMemo`/queryKey. */
+/** Postos que são a JUSANTE de uma UHE (`jusante_prefix_id` de algum
+ * reservatório). No Ribeira eles nem estão no raw JSON (vêm do
+ * `station_aux.raw.txt`); no Paraíba do Sul (2026-12-07) o usuário colocou
+ * o "Paraibuna (UHE Jusante)" direto na lista. Em todo caso o dado entra na
+ * caixa do reservatório, então o posto não ganha caixa própria. */
+const JUSANTE_ONLY_IDS = new Set(
+  stations.map((s) => s.jusanteStationId).filter((id): id is number => id != null),
+);
+
+function regionLevelStations(region: Region): StationPoint[] {
+  return stations.filter(
+    (s) => s.region === region && s.kind === "nivel" && !JUSANTE_ONLY_IDS.has(s.id),
+  );
+}
+
 export const REGION_STATIONS: Record<Region, StationPoint[]> = {
-  tiete: stations.filter((s) => s.region === "tiete" && s.kind === "nivel"),
-  ribeira: stations.filter((s) => s.region === "ribeira" && s.kind === "nivel"),
+  tiete: regionLevelStations("tiete"),
+  ribeira: regionLevelStations("ribeira"),
+  paraiba: regionLevelStations("paraiba"),
 };
 
 /** Ids das fluviométricas de cada bacia; referência estável para usar como
@@ -100,6 +119,7 @@ export const REGION_STATIONS: Record<Region, StationPoint[]> = {
 export const REGION_STATION_IDS: Record<Region, number[]> = {
   tiete: REGION_STATIONS.tiete.map((s) => s.id),
   ribeira: REGION_STATIONS.ribeira.map((s) => s.id),
+  paraiba: REGION_STATIONS.paraiba.map((s) => s.id),
 };
 
 /** Ids dos postos de JUSANTE das UHEs (2026-09-15, Ribeira de Iguape) —
@@ -116,6 +136,9 @@ export const REGION_STATION_IDS: Record<Region, number[]> = {
 export const REGION_JUSANTE_IDS: Record<Region, number[]> = {
   tiete: [],
   ribeira: REGION_STATIONS.ribeira
+    .map((s) => s.jusanteStationId)
+    .filter((id): id is number => id != null),
+  paraiba: REGION_STATIONS.paraiba
     .map((s) => s.jusanteStationId)
     .filter((id): id is number => id != null),
 };

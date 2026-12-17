@@ -196,7 +196,7 @@ interface QueryOverrides {
  * Params aceitos:
  * - `vw` (view): "map" | "flow" — persiste, ao contrário dos demais
  * - `dg` (diagramId — área de interesse/bacia): um dos ids de
- *   `AVAILABLE_DIAGRAMS` (hoje: "tiete-pinheiros" | "ribeira-iguape") —
+ *   `AVAILABLE_DIAGRAMS` (hoje: "tiete-pinheiros" | "ribeira-iguape"; "paraiba-sul" escondido) —
  *   persiste, mesmo padrão do `vw`
  * - `bf` (boxFormat, do mapa OU do diagrama conforme a `view` resolvida):
  *   "completo" | "default" | "basico" | "minimalista"
